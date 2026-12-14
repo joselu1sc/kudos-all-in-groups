@@ -67,4 +67,4 @@ session. It requests no other permissions and contacts no other site.
 - [x] Icon 128×128: `static/icons/icon-128.png` (neutral design; no Strava logo or brand orange)
 - [ ] Screenshots 1280×800 (or 640×400): the modal with per-person buttons; Kudos all in progress
 - [ ] Small promo tile 440×280 (Chrome, optional)
-- [ ] Privacy policy URL (host `store/privacy-policy.md`, for example as a GitHub Pages page)
+- [x] Privacy policy URL: https://joselu1sc.github.io/kudos-all-in-groups/privacy-policy/ (source: `docs/privacy-policy.md`, GitHub Pages from `main` /docs)

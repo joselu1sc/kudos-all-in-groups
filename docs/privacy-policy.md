@@ -1,3 +1,8 @@
+---
+title: "Privacy policy: Kudos All in Groups"
+permalink: /privacy-policy/
+---
+
 # Privacy policy: Kudos All in Groups
 
 _Last updated: 2026-12-14_

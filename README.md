@@ -115,6 +115,6 @@ The design keeps it as close to manual use as possible:
 
 ## Store listing
 
-See `store/`: descriptions, single-purpose statement, permission justification and
-privacy policy. Screenshots (1280×800) still need to be taken by hand from a real page.
-Publishing will need a hosted URL for `store/privacy-policy.md`.
+See `store/listing.md`: descriptions, single-purpose statement and permission
+justification. Screenshots (1280×800) still need to be taken by hand from a real page.
+The privacy policy is `docs/privacy-policy.md`, published with GitHub Pages at https://joselu1sc.github.io/kudos-all-in-groups/privacy-policy/
