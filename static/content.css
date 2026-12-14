@@ -1,0 +1,37 @@
+/* All rules scoped to gk- classes. Neutral, native-looking, not Strava orange. */
+.gk-btn {
+  box-sizing: border-box;
+  min-height: 32px;
+  min-width: 32px;
+  padding: 4px 12px;
+  border: 1px solid #5b6770;
+  border-radius: 4px;
+  background: #fff;
+  color: #242428;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gk-btn:hover:not(:disabled) { background: #eef1f3; }
+.gk-btn:focus-visible { outline: 2px solid #1f6feb; outline-offset: 2px; }
+.gk-btn:disabled { cursor: default; opacity: 0.7; }
+.gk-btn.gk-done { border-color: #2e7d4f; color: #2e7d4f; opacity: 1; }
+.gk-btn[hidden], .gk-status[hidden] { display: none !important; }
+
+.gk-row { margin-right: 8px; vertical-align: middle; }
+.gk-inline { margin-left: 8px; vertical-align: middle; }
+.gk-all { background: #24313a; border-color: #24313a; color: #fff; }
+.gk-all:hover:not(:disabled) { background: #3a4a55; }
+.gk-all.gk-done { background: #fff; }
+
+.gk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 12px;
+}
+.gk-status { margin: 0; font-size: 13px; color: #494950; }

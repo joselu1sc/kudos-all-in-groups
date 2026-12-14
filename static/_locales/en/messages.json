@@ -1,0 +1,18 @@
+{
+  "extName": { "message": "Kudos All in Groups", "description": "Extension name. Must not start with 'Strava'." },
+  "extDescription": { "message": "Adds kudos buttons to Strava group activity lists.", "description": "Short store description." },
+  "kudos": { "message": "Kudos", "description": "Per-person button." },
+  "kudosFor": { "message": "Give kudos to $NAME$", "description": "Accessible label of the per-person button.", "placeholders": { "name": { "content": "$1", "example": "Alex" } } },
+  "sending": { "message": "Sending…", "description": "Per-person button while the request runs." },
+  "sent": { "message": "✓ Sent", "description": "Per-person button after kudos (or already given)." },
+  "retry": { "message": "Try again", "description": "Per-person button after a failed request." },
+  "kudosAll": { "message": "Kudos all", "description": "Button that gives kudos to the whole group, count unknown." },
+  "kudosAllN": { "message": "Kudos all ($N$)", "description": "Button that gives kudos to the whole group.", "placeholders": { "n": { "content": "$1", "example": "9" } } },
+  "checking": { "message": "Checking who already has kudos…", "description": "Status while looking up kudo state." },
+  "progress": { "message": "Giving kudos $I$ of $T$…", "description": "Progress text.", "placeholders": { "i": { "content": "$1", "example": "3" }, "t": { "content": "$2", "example": "9" } } },
+  "stop": { "message": "Stop", "description": "Stops a running Kudos all." },
+  "stopped": { "message": "Stopped. Kudos given: $N$.", "description": "After the user pressed Stop.", "placeholders": { "n": { "content": "$1", "example": "3" } } },
+  "limited": { "message": "Strava is limiting requests, try again later.", "description": "Shown when a request fails (any non-2xx, especially 429)." },
+  "capped": { "message": "Gave $N$ kudos (the limit for one run). Press again for the rest.", "description": "Run hit the per-run cap.", "placeholders": { "n": { "content": "$1", "example": "50" } } },
+  "allDone": { "message": "Everyone has kudos ✓", "description": "Nothing left to kudo." }
+}
