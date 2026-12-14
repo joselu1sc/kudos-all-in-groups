@@ -39,4 +39,4 @@ by Strava, Inc. Strava's own privacy policy applies to your use of strava.com.
 
 ## Contact
 
-Questions: open an issue on the project's repository (add the URL before publishing).
+Questions: open an issue at https://github.com/joselu1sc/kudos-all-in-groups/issues.
