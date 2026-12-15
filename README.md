@@ -7,6 +7,9 @@ button, so you don't have to open each person's activity. Group runs in your fee
 
 Not affiliated with, endorsed by or sponsored by Strava, Inc.
 
+Free and open source. If it saves you some clicks, you can
+[☕ buy me a coffee](https://buymeacoffee.com/kudosallingroup).
+
 ## Develop
 
 ```sh

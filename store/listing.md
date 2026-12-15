@@ -37,6 +37,9 @@ Built to stay gentle:
 Privacy: no account, no tracking, no analytics. The extension stores nothing and talks
 to nobody except strava.com, using the session you're already logged in with.
 
+Free, with no ads and no paid features. If it saves you some clicks, you can buy me a
+coffee: https://buymeacoffee.com/kudosallingroup
+
 Not affiliated with, endorsed by or sponsored by Strava, Inc. "Strava" is a trademark of
 Strava, Inc., used here only to say which site the extension works with. Strava's Terms
 of Service restrict automated access; you are responsible for using this extension in
