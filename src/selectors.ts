@@ -28,6 +28,24 @@ export const SEL = {
   rowActions: ['div.action-buttons', '.media-actions'],
   rowName: ['a.athlete-name', '.name a'],
 
+  /**
+   * Feed cards: the feed (/dashboard) and athlete profiles (/athletes/{id}) use the same
+   * React cards (verified 2026-12-15). Class names are hashed and differ between pages
+   * (readable "GroupActivity_listEntries__ab12" on the feed, "B6Ogy" on profiles), so we
+   * rely on data-testid attributes and structure, never on class names alone.
+   */
+  feedEntry: ['[data-testid="web-feed-entry"]'],
+  /**
+   * One block per activity in a card. A group run shows one block per person you follow,
+   * so 2+ blocks mean a group run; a solo card has exactly one.
+   */
+  feedActivityBlock: ['[data-testid="activity_entry_container"]'],
+  /** Extra signal for group cards when class names are readable. */
+  feedGroupMarker: ['[class*="GroupActivity_"]'],
+  feedActivityLink: ['a[href*="/activities/"]'],
+  /** What our bar lines up with: the card's map/photos, else its first activity. */
+  feedAlignTarget: ['[data-testid="entry-images"]', '[data-testid="activity_entry_container"]'],
+
   /** Activity page props that carry kudo state. */
   kudosProps: ['[data-react-class="ADPKudosAndComments"]'],
   csrfToken: ['meta[name="csrf-token"]', 'meta[name="csrf"]'],
@@ -98,6 +116,33 @@ export function modalRows(modal: Element): AthleteRow[] {
     });
   }
   return rows;
+}
+
+export interface FeedGroupCard {
+  card: HTMLElement;
+  /** Distinct activity ids linked from the card (the people you follow in the group). */
+  activityIds: string[];
+  header: HTMLElement | null;
+}
+
+/** Group-run cards currently in the feed. */
+export function feedGroupCards(doc: Document = document): FeedGroupCard[] {
+  const cards: FeedGroupCard[] = [];
+  for (const card of qa(doc, SEL.feedEntry)) {
+    const blocks = qa(card, SEL.feedActivityBlock).length;
+    if (blocks < 2 && !q(card, SEL.feedGroupMarker)) continue;
+    const ids = new Set<string>();
+    for (const a of qa<HTMLAnchorElement>(card, SEL.feedActivityLink)) {
+      const id = idFromHref(a.getAttribute('href'), ACTIVITY_RE);
+      if (id) ids.add(id);
+    }
+    if (!ids.size) continue;
+    // The group headline ("… ran with … and N others") is the card's first child.
+    const first = card.firstElementChild as HTMLElement | null;
+    const header = first && !q(first, SEL.feedActivityBlock) ? first : null;
+    cards.push({ card, activityIds: [...ids], header });
+  }
+  return cards;
 }
 
 /** The inline group row, only when the activity really has other athletes. */

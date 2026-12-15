@@ -11,12 +11,22 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "host_permissions": ["https://www.strava.com/*"],
+  "host_permissions": [
+    "https://www.strava.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://www.strava.com/activities/*"],
-      "js": ["content.js"],
-      "css": ["content.css"],
+      "matches": [
+        "https://www.strava.com/activities/*",
+        "https://www.strava.com/dashboard*",
+        "https://www.strava.com/athletes/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_idle"
     }
   ]

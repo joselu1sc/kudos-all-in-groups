@@ -1,13 +1,19 @@
-/* All rules scoped to gk- classes. Neutral, native-looking, not Strava orange. */
+/* All rules scoped to gk- classes.
+   Orange theme. --gk-orange keeps white-on-orange and orange-on-white text at 5.2:1 (WCAG AA);
+   the brighter --gk-glow is only used for the pulse, never behind text. */
 .gk-btn {
+  --gk-orange: #c2410c;
+  --gk-orange-dark: #9a3412;
+  --gk-orange-tint: #fff4ec;
+  --gk-glow: 249, 115, 22; /* rgb of #f97316 */
   box-sizing: border-box;
   min-height: 32px;
   min-width: 32px;
   padding: 4px 12px;
-  border: 1px solid #5b6770;
+  border: 1px solid var(--gk-orange);
   border-radius: 4px;
   background: #fff;
-  color: #242428;
+  color: var(--gk-orange);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -15,17 +21,30 @@
   cursor: pointer;
   white-space: nowrap;
 }
-.gk-btn:hover:not(:disabled) { background: #eef1f3; }
-.gk-btn:focus-visible { outline: 2px solid #1f6feb; outline-offset: 2px; }
+.gk-btn:hover:not(:disabled) { background: var(--gk-orange-tint); }
+.gk-btn:focus-visible { outline: 2px solid var(--gk-orange-dark); outline-offset: 2px; }
 .gk-btn:disabled { cursor: default; opacity: 0.7; }
-.gk-btn.gk-done { border-color: #2e7d4f; color: #2e7d4f; opacity: 1; }
+.gk-btn.gk-done { background: var(--gk-orange-tint); border-color: var(--gk-orange); color: var(--gk-orange-dark); opacity: 1; }
 .gk-btn[hidden], .gk-status[hidden] { display: none !important; }
 
 .gk-row { margin-right: 8px; vertical-align: middle; }
 .gk-inline { margin-left: 8px; vertical-align: middle; }
-.gk-all { background: #24313a; border-color: #24313a; color: #fff; }
-.gk-all:hover:not(:disabled) { background: #3a4a55; }
-.gk-all.gk-done { background: #fff; }
+
+/* "Kudos all" (in the group row and the list toolbar): solid orange, pulsing while it can be used. */
+.gk-all, .gk-inline { background: var(--gk-orange); border-color: var(--gk-orange); color: #fff; }
+.gk-all:hover:not(:disabled), .gk-inline:hover:not(:disabled) { background: var(--gk-orange-dark); border-color: var(--gk-orange-dark); }
+.gk-all.gk-done { background: var(--gk-orange-tint); color: var(--gk-orange-dark); }
+.gk-all:not(:disabled), .gk-inline:not(:disabled) { animation: gk-pulse 1.8s ease-out infinite; }
+.gk-all:hover, .gk-inline:hover, .gk-all:focus-visible, .gk-inline:focus-visible { animation: none; }
+
+@keyframes gk-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(var(--gk-glow), 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(var(--gk-glow), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--gk-glow), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gk-all, .gk-inline { animation: none !important; }
+}
 
 .gk-toolbar {
   display: flex;
@@ -34,4 +53,12 @@
   gap: 8px;
   padding: 8px 0 12px;
 }
-.gk-status { margin: 0; font-size: 13px; color: #494950; }
+.gk-status { margin: 0; font-size: 13px; color: #9a3412; }
+
+/* Feed: our bar sits inside the card, under its header. */
+.gk-feedbar { padding: 4px 16px 8px; }
+
+/* Extension icon inside the Kudos all buttons. */
+.gk-all, .gk-inline { display: inline-flex; align-items: center; gap: 6px; }
+.gk-icon { display: inline-flex; flex: none; width: 20px; height: 20px; }
+.gk-icon svg { width: 20px; height: 20px; display: block; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85); }

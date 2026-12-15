@@ -8,6 +8,7 @@ import {
 import { fetchKudoState, giveKudo, type KudoState } from './strava';
 import { runKudosQueue, createLimiter, abortableSleep, MAX_PER_RUN } from './queue';
 import { t } from './i18n';
+import { addIcon, setLabel } from './ui';
 
 /** Per-activity state, kept in memory only for the life of the page. */
 export type RowState =
@@ -131,7 +132,7 @@ export function createController(deps: ControllerDeps = {}) {
     if (!group || group.querySelector(`[${GK}="inline"]`)) return;
     const btn = el('button', 'gk-btn gk-inline', 'inline');
     btn.type = 'button';
-    btn.textContent = t('kudosAll');
+    addIcon(btn, t('kudosAll'));
     btn.addEventListener('click', (ev) => {
       // Our button sits inside the clickable group row; don't let it open the modal twice.
       ev.preventDefault();
@@ -198,6 +199,7 @@ export function createController(deps: ControllerDeps = {}) {
     const bar = el('div', 'gk-toolbar', 'toolbar');
     const all = el('button', 'gk-btn gk-all', 'all');
     all.type = 'button';
+    addIcon(all, t('kudosAll'));
     all.addEventListener('click', () => void startAll());
     const stop = el('button', 'gk-btn gk-stop', 'stop');
     stop.type = 'button';
@@ -240,7 +242,7 @@ export function createController(deps: ControllerDeps = {}) {
       const pending = ids.some((id) => ['unknown', 'loading'].includes(stateOf(id)));
       const n = ids.filter((id) => ['can-kudo', 'error'].includes(stateOf(id))).length;
       const everyoneDone = !pending && n === 0;
-      setText(all, everyoneDone ? t('allDone') : pending ? t('kudosAll') : t('kudosAllN', n));
+      setLabel(all, everyoneDone ? t('allDone') : pending ? t('kudosAll') : t('kudosAllN', n));
       all.disabled = busy || everyoneDone;
       all.classList.toggle('gk-done', everyoneDone);
       show(stop, busy);
@@ -273,7 +275,7 @@ export function createController(deps: ControllerDeps = {}) {
     try {
       let ids = unique(currentRows().map((r) => r.activityId));
       if (ids.some((id) => ['unknown', 'loading'].includes(stateOf(id)))) {
-        status = t('checking');
+        status = t('checkingN', ids.length);
         render();
         // Joins lookups already in flight; starts the rest (still 2 at a time).
         await Promise.all(ids.map((id) => lookup(id)));
@@ -282,9 +284,10 @@ export function createController(deps: ControllerDeps = {}) {
         status = t('stopped', 0);
         return;
       }
+      const had = ids.filter((id) => stateOf(id) === 'kudoed').length;
       ids = ids.filter((id) => ['can-kudo', 'error'].includes(stateOf(id)));
       if (!ids.length) {
-        status = '';
+        status = had ? t('allHad', had) : '';
         return;
       }
       const result = await runKudosQueue({
@@ -302,7 +305,7 @@ export function createController(deps: ControllerDeps = {}) {
       if (result.reason === 'stopped') status = t('stopped', result.sent);
       else if (result.reason === 'limited') status = t('limited');
       else if (ids.length > MAX_PER_RUN) status = t('capped', result.sent);
-      else status = '';
+      else status = t('summary', result.sent, had);
     } finally {
       running = null;
       render();

@@ -27,17 +27,62 @@ export function parseKudoState(html: string): KudoState | null {
 
 export type Fetch = typeof fetch;
 
-/** Same-origin GET of one activity page. Only called for rows the user is looking at. */
-export async function fetchKudoState(
-  activityId: string,
-  f: Fetch = fetch,
-): Promise<KudoState | null> {
+export interface ActivityPageInfo {
+  state: KudoState | null;
+  /** The page's Rails CSRF token. The feed's own token is never used for kudos. */
+  csrf: string | null;
+}
+
+export function parseActivityPage(html: string): ActivityPageInfo {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  return {
+    state: parseKudoState(html),
+    csrf: doc.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content || null,
+  };
+}
+
+/** Same-origin GET of one activity page. */
+export async function fetchActivityPage(activityId: string, f: Fetch = fetch): Promise<ActivityPageInfo> {
   const res = await f(`/activities/${encodeURIComponent(activityId)}`, {
     credentials: 'include',
     headers: { Accept: 'text/html' },
   });
   if (!res.ok) throw new HttpError(res.status);
-  return parseKudoState(await res.text());
+  return parseActivityPage(await res.text());
+}
+
+/** Kudo state only. Only called for rows the user is looking at. */
+export async function fetchKudoState(
+  activityId: string,
+  f: Fetch = fetch,
+): Promise<KudoState | null> {
+  return (await fetchActivityPage(activityId, f)).state;
+}
+
+/**
+ * Activity ids of everyone in a group activity, from the JSON endpoint the
+ * "Other Athletes" list uses (verified 2026-12-15). It lists the others,
+ * not the activity it is asked about.
+ */
+export async function fetchGroupActivityIds(activityId: string, f: Fetch = fetch): Promise<string[]> {
+  const res = await f(`/feed/activity/${encodeURIComponent(activityId)}/group_athletes`, {
+    credentials: 'include',
+    headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+  });
+  if (!res.ok) throw new HttpError(res.status);
+  return parseGroupAthletes(await res.json());
+}
+
+export function parseGroupAthletes(json: unknown): string[] {
+  const list = (json as { athletes?: unknown })?.athletes;
+  if (!Array.isArray(list)) return [];
+  const ids: string[] = [];
+  for (const a of list) {
+    const raw = (a as { activity_id_str?: unknown; activity_id?: unknown }) ?? {};
+    const id = typeof raw.activity_id_str === 'string' ? raw.activity_id_str : raw.activity_id;
+    if ((typeof id === 'string' || typeof id === 'number') && /^\d+$/.test(String(id))) ids.push(String(id));
+  }
+  return ids;
 }
 
 export class HttpError extends Error {

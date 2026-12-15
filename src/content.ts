@@ -1,10 +1,11 @@
 import { createController } from './controller';
+import { createFeedController } from './feed';
 
 /**
- * Entry point. Runs only on https://www.strava.com/activities/*.
- * Nothing is sent until the user clicks one of our buttons; the only
- * automatic requests are same-origin GETs of activity pages for rows
- * visible in the group list the user opened, to show the right button state.
+ * Entry point. Runs on https://www.strava.com/activities/*, /dashboard* and /athletes/*.
+ * Nothing is sent until the user clicks one of our buttons. The only automatic
+ * requests are, on activity pages, same-origin GETs of activity pages for rows
+ * visible in the group list the user opened. The feed makes no request before a click.
  */
 function start() {
   // One instance per page: two controllers would fight over the same buttons,
@@ -13,7 +14,9 @@ function start() {
   if (root.dataset.gkLoaded) return;
   root.dataset.gkLoaded = '1';
 
-  const controller = createController();
+  // The feed and athlete profiles show the same group-run cards.
+  const onFeed = /^\/(dashboard|athletes\/)/.test(location.pathname);
+  const controller = onFeed ? createFeedController() : createController();
 
   let scheduled = false;
   const schedule = () => {

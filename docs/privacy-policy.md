@@ -5,7 +5,7 @@ permalink: /privacy-policy/
 
 # Privacy policy: Kudos All in Groups
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-15_
 
 Kudos All in Groups ("the extension") adds kudos buttons to group activity lists on
 strava.com.
@@ -20,9 +20,11 @@ has no analytics, no tracking, no accounts and no server of its own.
 Only to **www.strava.com**, using the session you are already logged in with:
 
 - When you open a group's "Other Athletes" list, it loads the Strava activity pages
-  listed there (as they scroll into view, or when you press Kudos all) to see whether
+  listed there (as they scroll into view, or when you press Kudos all in the group) to see whether
   you have already given each one kudos.
-- When you click **Kudos** or **Kudos all**, it sends the same kudo request that
+- When you click **Kudos all in the group** on a group run in your feed or on a profile, it loads that group's list of
+  athletes and their activity pages, for the same check. Before that click it sends nothing.
+- When you click **Kudos** or **Kudos all in the group**, it sends the same kudo request that
   Strava's own button sends.
 
 Nothing is sent to the developer or to any other party.

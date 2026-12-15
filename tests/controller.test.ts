@@ -45,6 +45,9 @@ describe('modal injection', () => {
     // Toolbar sits at the top of the modal body; the status is a polite live region.
     expect(document.querySelector('.modal-body')!.firstElementChild!.getAttribute('data-gk')).toBe('toolbar');
     expect(status().getAttribute('aria-live')).toBe('polite');
+    // Both Kudos all buttons carry the extension icon.
+    expect(allBtn().querySelector('.gk-icon svg')).not.toBeNull();
+    expect(document.querySelector('[data-gk="inline"] .gk-icon svg')).not.toBeNull();
   });
 
   it('shows the right state per row and counts N', async () => {
@@ -61,7 +64,7 @@ describe('modal injection', () => {
     expect(rowBtn('1000000102').textContent).toBe('✓ Sent');
     expect(rowBtn('1000000102').disabled).toBe(true);
     expect(rowBtn('1000000103').hidden).toBe(true);
-    expect(allBtn().textContent).toBe('Kudos all (2)');
+    expect(allBtn().textContent).toBe('Kudos all in the group (2)');
   });
 
   it('hides a row button when the lookup fails (fail quietly)', async () => {
@@ -117,6 +120,7 @@ describe('actions', () => {
     expect(rowBtn('1000000104').textContent).toBe('✓ Sent');
     expect(allBtn().textContent).toBe('Everyone has kudos ✓');
     expect(allBtn().disabled).toBe(true);
+    expect(status().textContent).toBe('Done: 2 kudos given, 1 already had one.');
   });
 
   it('Kudos all stops on 429 and tells the user', async () => {
