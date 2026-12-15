@@ -51,13 +51,13 @@ Adds kudos buttons to Strava group activity lists.
 
 ## Permission justification
 
-**Host permission `https://www.strava.com/*`** — The extension's only feature runs on
-Strava activity pages and on group runs in the Strava feed and athlete profiles. It needs
-this access to (1) add the Kudos buttons to the group activity list and to group-run cards,
-(2) read who is in that group and whether you have already given each of them kudos
-(same-origin requests to strava.com, for the one group you chose), and (3) send a kudo to
-strava.com when you click a button, using your existing Strava session. It requests no
-other permissions and contacts no other site.
+**Permissions** — None. The extension declares no `permissions` and no `host_permissions`.
+Its only access is a content script that runs on three kinds of Strava page:
+`https://www.strava.com/activities/*`, `https://www.strava.com/dashboard*` and
+`https://www.strava.com/athletes/*`. There it (1) adds the Kudos buttons, (2) reads who is
+in the group you chose and whether you already gave each of them kudos, and (3) sends a
+kudo when you click, all as same-origin requests to strava.com with your existing session.
+It contacts no other site.
 
 **Remote code** — None. All code ships in the package.
 
@@ -71,6 +71,6 @@ other permissions and contacts no other site.
 ## Assets checklist
 
 - [x] Icon 128×128: `static/icons/icon-128.png` (original artwork: a runner above three thumbs-up in #EA580C orange; not Strava's logo or exact brand orange)
-- [ ] Screenshots 1280×800 in `store/screenshots/`: retake with the orange theme (staged demo data: fake names, initials avatars; real UI)
+- [x] Screenshots 1280×800 in `store/screenshots/`: orange theme (staged demo data: fake names, initials avatars; real UI)
 - [ ] Small promo tile 440×280 (Chrome, optional)
 - [x] Privacy policy URL: https://joselu1sc.github.io/kudos-all-in-groups/privacy-policy/ (source: `docs/privacy-policy.md`, GitHub Pages from `main` /docs)

@@ -123,9 +123,10 @@ When Strava changes this, update `src/selectors.ts`, then the fixtures in
 
 ## Permissions and privacy
 
-- Only `host_permissions: ["https://www.strava.com/*"]` and one content script on
+- No `permissions` or `host_permissions` at all: just one content script on
   `https://www.strava.com/activities/*`, `https://www.strava.com/dashboard*` and
-  `https://www.strava.com/athletes/*`.
+  `https://www.strava.com/athletes/*`. Its requests go to the page's own origin
+  (strava.com), so they need no extra permission.
 - No service worker, `storage`, `tabs`, remote code, analytics or third-party requests.
   State lives in memory and disappears with the tab.
 - Network: same-origin GETs of the activity pages listed in the group you opened (to

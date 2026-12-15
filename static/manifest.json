@@ -11,9 +11,6 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "host_permissions": [
-    "https://www.strava.com/*"
-  ],
   "content_scripts": [
     {
       "matches": [

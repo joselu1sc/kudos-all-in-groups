@@ -36,8 +36,9 @@ close or reload the tab. It does not use browser storage or cookies of its own.
 
 ## Permissions
 
-`https://www.strava.com/*`: needed to show the buttons on Strava activity pages and to
-make the requests described above. No other permissions.
+None. The extension only runs on Strava activity pages, your Strava feed and athlete
+profiles (`https://www.strava.com/activities/*`, `/dashboard` and `/athletes/*`), and
+makes the requests described above to strava.com from there. It asks for no other access.
 
 ## Not affiliated with Strava
 
