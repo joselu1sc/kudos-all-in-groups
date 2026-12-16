@@ -80,6 +80,8 @@ function png(size, variant) {
 }
 
 mkdirSync('static/icons', { recursive: true });
+mkdirSync('store', { recursive: true });
+writeFileSync('store/logo-300.png', png(300, 'full')); // store listing logo (Edge asks for 300x300)
 for (const s of [16, 32, 48, 128]) writeFileSync(`static/icons/icon-${s}.png`, png(s, s < 48 ? 'small' : 'full'));
 
 writeFileSync(
