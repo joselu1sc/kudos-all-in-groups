@@ -1,0 +1,20 @@
+Ran with a group? Strava lists the other athletes in your group activity, but to give kudos to the people you don't follow you have to open each of their activities.
+
+Kudos All in Groups adds the buttons right where you need them:
+
+• A Kudos button next to each person in the group's "Other Athletes" list.
+• A "Kudos all in the group" button that gives kudos to everyone in that group who hasn't had one from you yet, with a live progress line and a Stop button.
+• The same "Kudos all in the group" button on group runs in your feed and on athlete profiles, so you don't even have to open the activity.
+• People you've already given kudos show "✓ Sent". Your own activity is skipped.
+
+Built to stay gentle:
+• It only acts when you click. Nothing happens in the background or on page load.
+• Kudos are sent one at a time with a short pause between people, at most 50 per click.
+• If Strava pushes back (for example, too many requests), it stops right away.
+• It only works on one group at a time, the one you clicked, never on your whole feed.
+
+Privacy: no account, no tracking, no analytics. The extension collects no data, stores nothing and talks to nobody except strava.com, using the session you're already logged in with.
+
+Free, with no ads and no paid features. If it saves you some clicks, you can buy me a coffee: https://buymeacoffee.com/kudosallingroup
+
+Not affiliated with, endorsed by or sponsored by Strava, Inc. "Strava" is a trademark of Strava, Inc., used here only to say which site the extension works with. Strava's Terms of Service restrict automated access; you are responsible for using this extension in line with Strava's terms.

@@ -1,0 +1,1 @@
+Adds kudos buttons to Strava group activities. On a group activity's "Other Athletes" list, and on group runs in the Strava feed and on athlete profiles, it adds a Kudos button per person and a "Kudos all in the group" button, so the user can give kudos to the people they ran with without opening each activity. It only acts when the user clicks.
